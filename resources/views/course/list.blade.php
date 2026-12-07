@@ -12,6 +12,9 @@
             <tr>
                 <th>ID</th>
                 <th>Name</th>
+                @if(auth()->user()->role === 'admin')
+                    <th>Owner</th>
+                @endif
                 <th>Duration</th>
                 <th>Fee</th>
                 <th>Difficulty</th>
@@ -24,6 +27,9 @@
                 <tr>
                     <td>{{ $course->id }}</td>
                     <td>{{ $course->name }}</td>
+                    @if(auth()->user()->role === 'admin')
+                        <td>{{ $course->user->name }}</td>
+                    @endif
                     <td>{{ $course->duration }} weeks</td>
                     <td>{{ number_format($course->fee, 2) }}</td>
                     <td>{{ $course->difficulty }}</td>
@@ -36,7 +42,7 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="7">No courses found.</td>
+                    <td colspan="8">No courses found.</td>
                 </tr>
             @endforelse
         </tbody>
