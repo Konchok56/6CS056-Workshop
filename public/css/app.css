@@ -50,3 +50,9 @@ th, td { border: 1px solid #cccccc; padding: 8px; text-align: left; }
 .error { color: #c5221f; font-size: 14px; margin: 4px 0 0; }
 
 .inline-form { display: inline; }
+
+/* Workshop 5: search and pagination */
+.search-group { margin-top: 16px; }
+.search-group input[type="search"] { width: 100%; max-width: 400px; padding: 6px; }
+.pagination { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
+.btn:disabled { background: #9ca3af; cursor: not-allowed; }
